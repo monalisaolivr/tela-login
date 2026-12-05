@@ -2,7 +2,6 @@ function myFunction() {
     document.getElementById("text").innerHTML = "Eu também não sei sua senha 😄";
 }
 
-function toggleMode() {
-    const html = document.documentElement;
-    html.classList.toggle("light");
-}
+document.getElementById("switch").addEventListener("click", () => {
+  document.documentElement.classList.toggle("light");
+});
