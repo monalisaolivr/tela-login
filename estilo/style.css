@@ -8,37 +8,39 @@
 }
 
 :root {
-    --cor1: #000000;
-    --cor2: #ffffff;
-    --cor3: #A9D4D9;
-    --cor4: #A65D03;
-    --cor5: #D9A23D;
-    --cor6: #F2B872;
-    --cor7: #F2C299;
+    --texto: #e6edf3;
+    --texto-suave: #8b98a5;
+    --cartao: rgba(17, 24, 32, 0.72);
+    --campo: #0d1117;
+    --borda: rgba(255, 255, 255, 0.12);
+    --destaque: #00e5b0;
+    --destaque-texto: #04130f;
+    --brilho: rgba(0, 229, 176, 0.25);
+    --sombra: 0 20px 60px rgba(0, 0, 0, 0.5);
 
-    --stroke-color: rgba(255, 255, 255, 0.5);
-    --surface-color: rgba(255, 255, 255, 0.178);
-    --surface-color-hover: rgba(0, 0, 0, 0.02);
-    --highlight-color: rgba(255, 255, 255, 0.2);
     --icon: url('../favicon/light_mode.png');
-    --background: url('../imagens/light_mode.jpg');
+    --background:
+        radial-gradient(circle at 20% 10%, rgba(0, 229, 176, 0.15), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(56, 139, 253, 0.15), transparent 45%),
+        #0b0f14;
 }
 
 .light {
-    --cor1: #000000;
-    --cor2: #ffffff;
-    --cor3: #1B0273;
-    --cor4: #3F0FA6;
-    --cor5: #690DA6;
-    --cor6: #9591F2;
-    --cor7: #b29dcc;
-    
-    --stroke-color: rgba(0, 0, 0, 0.5);
-    --surface-color: rgba(0, 0, 0, 0.103);
-    --surface-color-hover: rgba(0, 0, 0, 0.02);
-    --highlight-color: rgba(0, 0, 0, 0.1);
+    --texto: #0d1117;
+    --texto-suave: #57606a;
+    --cartao: rgba(255, 255, 255, 0.85);
+    --campo: #ffffff;
+    --borda: rgba(0, 0, 0, 0.12);
+    --destaque: #0a7f6a;
+    --destaque-texto: #ffffff;
+    --brilho: rgba(10, 127, 106, 0.25);
+    --sombra: 0 20px 60px rgba(0, 0, 0, 0.15);
+
     --icon: url('../favicon/dark_mode.png');
-    --background: url('../imagens/dark_mode.jpg');
+    --background:
+        radial-gradient(circle at 20% 10%, rgba(10, 127, 106, 0.12), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(56, 139, 253, 0.12), transparent 45%),
+        #eef2f7;
 }
 
 @keyframes slide-in {
@@ -64,10 +66,10 @@
 /* main */
 
 body {
-    height: 100%;
-    width: 100%;
-    background: var(--cor2) var(--background) no-repeat fixed 100% 100%;
-    background-size: cover;
+    min-height: 100vh;
+    background: var(--background);
+    background-attachment: fixed;
+    color: var(--texto);
 }
 
 /*  botao */
@@ -79,21 +81,18 @@ body {
     margin-top: 3vh;
 }
 
-#switch > button {
-    width: 32px;
-    height: 32px;
-    background: white var(--icon) no-repeat center;
-    border: 0;
-    border-radius: 50%;
-    padding: 0px;
+#switch > button:hover {
+    border: 3px solid var(--brilho);
+}
 
-    position: absolute;
-    top: 50%;
-    left: 0;
-    z-index: 1;
-    transform: translateY(-50%);
-
-    animation: slide-back 0.3s;
+#switch > span {
+    display: block;
+    width: 60px;
+    height: 24px;
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    backdrop-filter: blur(4px);
+    border-radius: 999px;
 }
 
 .light #switch > button {
@@ -120,15 +119,15 @@ body {
     position: absolute;
     top: 50%;
     left: 50%;
-    background-color: rgba(255, 255, 255, 0.452);
-    width: 250px;
-    height: 515px;
+    width: min(92vw, 380px);
+    padding: 36px 28px 32px;
+    background: var(--cartao);
+    border: 1px solid var(--borda);
     border-radius: 20px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.241);
+    box-shadow: var(--sombra);
+    backdrop-filter: blur(12px);
 
     transform: translate(-50%, -50%);
-    transition: width .3s, heigth .3s;
-    transition-timing-function: ease;
 }
 
 #formulario {
@@ -138,10 +137,11 @@ body {
 #formulario > h1 {
     text-align: center;
     text-transform: uppercase;
-    padding-top: 50px;
-    padding-bottom: 50px;
-    font-weight: lighter;
-    font-size: 1.9em;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    font-size: 1.4em;
+    color: var(--texto);
+    padding-bottom: 28px;
 }
 
 form {
@@ -150,84 +150,109 @@ form {
 
 /* input */
 
-i {
-    width: 100%;
-}
-
 .input {
+    position: relative;
     display: block;
     width: 100%;
+    margin-bottom: 14px;
+}
+
+.input > i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--texto-suave);
+    pointer-events: none;
 }
 
 .input > label {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
-input, button {
-    width: calc(100% - 22px);
-    cursor: pointer;
-    border: 1px outset var(--cor7);
-    border-radius: 8px;
-    padding: 4px;
+input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    color: var(--texto);
+    background: var(--campo);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
     outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
 
-    transform: translateY(-3px);
+.input > input {
+    padding-left: 44px;
 }
 
 input::placeholder {
-    font-size: 17px;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 15px;
+    color: var(--texto-suave);
 }
 
 input:hover {
-    background-color: var(--cor7);
+    border-color: var(--texto-suave);
 }
 
-input:focus-within {
-    background-color: var(--cor2);
+input:focus {
+    border-color: var(--destaque);
+    box-shadow: 0 0 0 3px var(--brilho);
 }
 
 /* entrar e esqueci */
 
-input[type=button] {
-    color: var(--cor4);
-    background-color: rgba(255, 255, 255, 0.500);
-    font-weight: 500;
-    font-size: 1.0em;
+input[type=submit] {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    color: var(--destaque-texto);
+    background: var(--destaque);
+    border: none;
+    font-weight: 600;
+    font-size: 0.95em;
     text-transform: uppercase;
-    margin-top: 1.8vh;
-    border: 1px outset var(--cor4);
-    transition: background-color 0.3s, color 0.3s;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
-input[type=button]:hover {
-    color: var(--cor2);
-    background-color: var(--cor5);
+input[type=submit]:hover {
+    box-shadow: 0 0 20px var(--brilho);
+    transform: translateY(-1px);
+}
+
+input[type=submit]:focus-visible {
+    outline: 2px solid var(--destaque);
+    outline-offset: 3px;
 }
 
 #esqueci {
-    color: var(--cor2);
-    background-color: var(--cor4);
-    font-size: .8em;
-    text-transform: uppercase;
-    margin-top: 1vh;
-    border: 1px outset var(--cor5);
+    width: auto;
+    margin-top: 16px;
+    padding: 4px 8px;
+    color: var(--texto-suave);
+    background: none;
+    border: none;
+    font-size: 0.85em;
     cursor: pointer;
-    transition: background-color 0.3s, color 0.3s;
+    transition: color 0.2s;
 }
 
-
 #esqueci:hover {
-    font-weight: 600;
-    color: var(--cor1);
-    background-color: var(--cor6);
+    color: var(--destaque);
+    text-decoration: underline;
 }
 
 #text {
-    width: 216px;
-    background-color: rgba(255, 255, 255, 0.54);
-    text-transform: uppercase;
-    font-size: 13px;
-    margin: auto;
-    margin-top: 0.2vh;
+    margin-top: 8px;
+    min-height: 1.2em;
+    font-size: 0.85em;
+    color: var(--destaque);
 }
